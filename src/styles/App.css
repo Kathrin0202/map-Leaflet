@@ -1,0 +1,52 @@
+.leaflet-container {
+  z-index: 0 !important;
+}
+
+.custom-popup-container {
+  pointer-events: none;
+  position: absolute;
+}
+  
+.custom-popup-content {
+  background-color: #303136bf;
+  padding: 10px 12px;
+  border-radius: 5px;
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+  position: relative;
+}
+
+.custom-popup-content::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: #303136bf;
+  transform: rotate(45deg);
+}
+
+/* Позиционирование стрелки в зависимости от стороны */
+.custom-popup-container.top .custom-popup-content::after {
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.custom-popup-container.bottom .custom-popup-content::after {
+  left: 50%;
+  bottom: 100%;
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+.custom-popup-container.left .custom-popup-content::after {
+  top: 50%;
+  left: 100%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.custom-popup-container.right .custom-popup-content::after {
+  top: 50%;
+  right: 100%;
+  transform: translate(50%, -50%) rotate(45deg);
+}
